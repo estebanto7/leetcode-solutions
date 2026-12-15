@@ -1,0 +1,12 @@
+import pandas as pd
+import numpy as np
+
+def calculate_special_bonus(employees: pd.DataFrame) -> pd.DataFrame:
+
+    condition = (
+        ~employees['name'].str.startswith('M', na = False) & 
+        employees['employee_id'] % 2 !=0)
+
+    employees['bonus'] = np.where(condition, employees['salary'], 0)
+    return employees[['employee_id','bonus']].sort_values(by = 'employee_id', ascending = True)
+    
