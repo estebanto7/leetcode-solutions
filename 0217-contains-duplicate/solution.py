@@ -1,11 +1,11 @@
 class Solution:
     def containsDuplicate(self, nums: list[int]) -> bool:
 
-        sorted_nums = sorted(nums)
+        stack = set()
 
-        for i in range(len(nums)-1):
-            j = i+1
-            if sorted_nums[i] == sorted_nums[j]:
+        for n in nums:
+            if n in stack:
                 return True
+            else: 
+                stack.add(n)
         return False
-
