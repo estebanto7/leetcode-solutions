@@ -4,7 +4,7 @@ class Solution:
         numset = set(nums)
         streak = 0 
 
-        for n in nums:
+        for n in numset:
             if (n-1) not in numset:
                 lenght = 1
                 while (n+lenght) in numset:
