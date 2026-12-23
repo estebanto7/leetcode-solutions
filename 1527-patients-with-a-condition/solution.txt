@@ -1,0 +1,8 @@
+import pandas as pd
+
+def find_patients(patients: pd.DataFrame) -> pd.DataFrame:
+    
+    condition1 = patients['conditions'].str.contains(' DIAB1', case=False, na=False)
+    condition2 = patients['conditions'].str.startswith('DIAB1', na=False)
+
+    return patients[condition1 | condition2]
